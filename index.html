@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novax - Plataforma de Vídeo</title>
+    <style>
+        :root {
+            --bg-main: #0e0e10;
+            --bg-card: #16161a;
+            --bg-sidebar: #121215;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #222228;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-box {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            width: 40%;
+            background: #1a1a20;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 16px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-gold:hover {
+            opacity: 0.9;
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .container {
+            display: flex;
+            flex: 1;
+        }
+
+        /* SIDEBAR */
+        aside {
+            width: 240px;
+            background-color: var(--bg-sidebar);
+            padding: 20px 12px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .brand-vertical {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-vertical .stack-letter {
+            font-size: 24px;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: #22222a;
+            color: var(--gold-primary);
+        }
+
+        /* MAIN CONTENT / GRID DE VÍDEOS */
+        main {
+            flex: 1;
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-left: 4px solid var(--gold-primary);
+            padding-left: 10px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-primary);
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 160px;
+            background-color: #2a2a35;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 18px;
+            padding-left: 3px;
+        }
+
+        .video-info {
+            padding: 12px;
+        }
+
+        .video-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .video-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* MODAL DE PLAYER */
+        .player-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .player-content {
+            width: 80%;
+            max-width: 900px;
+            background: var(--bg-card);
+            border: 1px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--gold-primary);
+            color: #000;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .iframe-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .iframe-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            aside { display: none; }
+            .search-bar { width: 60%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-logo">
+            <div class="logo-box">NOVAX</div>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar vídeos no Novax...">
+        </div>
+        <button class="btn-gold">+ Criar</button>
+    </header>
+
+    <div class="container">
+        <!-- SIDEBAR COM MARCA VERTICAL -->
+        <aside>
+            <div class="brand-vertical">
+                <span class="stack-letter">N</span>
+                <span class="stack-letter">O</span>
+                <span class="stack-letter">V</span>
+                <span class="stack-letter">A</span>
+                <span class="stack-letter">X</span>
+            </div>
+            <ul class="menu-list">
+                <li class="menu-item active">Início</li>
+                <li class="menu-item">Em Alta</li>
+                <li class="menu-item">Inscrições</li>
+                <li class="menu-item">Biblioteca</li>
+            </ul>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main>
+            <h2 class="section-title">Recomendados para você</h2>
+            <div class="video-grid">
+                
+                <!-- CARD DE VÍDEO 1 -->
+                <div class="video-card" onclick="openPlayer('dQw4w9WgXcQ')">
+                    <div class="thumbnail">
+                        <div class="play-btn">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">A Revolução da Plataforma Novax</div>
+                        <div class="video-meta">Novax Tech • 120 mil visualizações</div>
+                    </div>
+                </div>
+
+                <!-- CARD DE VÍDEO 2 -->
+                <div class="video-card" onclick="openPlayer('L_LUpnjgPso')">
+                    <div class="thumbnail">
+                        <div class="play-btn">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Como Criar Apps de Alta Escala Sem Custos</div>
+                        <div class="video-meta">Dev Master • 45 mil visualizações</div>
+                    </div>
+                </div>
+
+                <!-- CARD DE VÍDEO 3 -->
+                <div class="video-card" onclick="openPlayer('jfKfPfyJRdk')">
+                    <div class="thumbnail">
+                        <div class="play-btn">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Design Moderno: O Poder do Dourado e Preto</div>
+                        <div class="video-meta">UI/UX Lab • 89 mil visualizações</div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DE PLAYER DE VÍDEO -->
+    <div class="player-modal" id="playerModal">
+        <div class="player-content">
+            <button class="close-btn" onclick="closePlayer()">X</button>
+            <div class="iframe-container">
+                <iframe id="videoIframe" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPlayer(videoId) {
+            const modal = document.getElementById('playerModal');
+            const iframe = document.getElementById('videoIframe');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            modal.style.display = 'flex';
+        }
+
+        function closePlayer() {
+            const modal = document.getElementById('playerModal');
+            const iframe = document.getElementById('videoIframe');
+            iframe.src = '';
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
